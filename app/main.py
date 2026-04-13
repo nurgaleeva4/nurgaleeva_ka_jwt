@@ -1,7 +1,6 @@
 from fastapi import FastAPI
 from app.database import engine, Base
-from app.routers import users_router, auth_router
-print(f"users_router imported: {users_router}")
+from app.routers import users_router, auth_router, items_router
 
 app = FastAPI(title="JWT Auth Lab")
 
@@ -12,7 +11,8 @@ async def init_db():
 
 app.include_router(users_router)
 app.include_router(auth_router)
+app.include_router(items_router)
 
 @app.get("/")
 async def root():
-    return {"message": "Hello, JWT!"}
+    return {"message": "Welcome to JWT Auth Lab"}

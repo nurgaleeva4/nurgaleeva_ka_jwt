@@ -19,7 +19,12 @@ class RefreshRequest(BaseModel):
     refresh_token: str
 
 
-@router.post("/token", response_model=schemas.Token)
+@router.post(
+    "/token",
+    response_model=schemas.Token,
+    summary="Login and get tokens",
+    description="Authenticate user with email and password. Returns access token and refresh token."
+)
 async def login(
         form_data: OAuth2PasswordRequestForm = Depends(),
         db: AsyncSession = Depends(get_db)
@@ -62,7 +67,12 @@ async def login(
     return {"access_token": access_token, "refresh_token": refresh_token, "token_type": "bearer"}
 
 
-@router.post("/refresh", response_model=schemas.Token)
+@router.post(
+    "/refresh",
+    response_model=schemas.Token,
+    summary="Refresh access token",
+    description="Use refresh token to get a new access token without re-authenticating."
+)
 async def refresh_token(
         request: RefreshRequest,
         db: AsyncSession = Depends(get_db)
